@@ -1,0 +1,17 @@
+{
+  "name": "md-parsing",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "marked": "^17.0.5",
+    "marked-shiki": "^1.2.1",
+    "shiki": "^4.0.2"
+  }
+}
