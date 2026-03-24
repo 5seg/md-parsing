@@ -16,7 +16,7 @@ const renderCallbacks: markdown.RenderCallbacks = {
   code: (children, meta) => {
     const lang = meta?.language ?? "text";
     if (!langs.includes(lang)) langs.push(lang);
-    return `<pre><code class="${lang}">${children}</code></pre>`;
+    return `<pre><code class="shiki ${lang}">${Bun.escapeHTML(children)}</code></pre>`;
   },
   link: (children, { href, title }) =>
     title

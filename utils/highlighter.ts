@@ -6,12 +6,17 @@ export const highlight = async (html: string, langs: string[]) => {
     langs: langs,
   });
   let lang: string;
-  const rewriter = new HTMLRewriter().on("pre code", {
+  const rewriter = new HTMLRewriter().on("code.shiki", {
     element(elem) {
-      lang = elem.getAttribute("class")!;
+      lang = elem.getAttribute("class")!.split(" ")[1]!;
     },
     text(text) {
-      const code = text.text;
+      const code = text.text
+        .replaceAll("&quot", '"')
+        .replaceAll("&amp;", "&")
+        .replaceAll("&#x27;", "`")
+        .replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">");
       text.replace(
         (() =>
           hightlighter.codeToHtml(code, {
